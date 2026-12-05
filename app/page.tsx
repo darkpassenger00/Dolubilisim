@@ -48,6 +48,8 @@ export default function HomePage() {
           <a href="#cozumler">Çözümler</a>
           <a href="#bireysel">Bireysel</a>
           <a href="#kurumsal">Kurumsal</a>
+          <a href="#referanslar">Referanslar</a>
+          <a href="#surec">Süreç</a>
           <a href="#rehberler">Rehberler</a>
           <a href="#sss">SSS</a>
           <a href="#yaklasim">Yaklaşımımız</a>
@@ -129,6 +131,32 @@ export default function HomePage() {
         </nav>
       </section>
 
+      <section className="support-options section-shell" id="destek-yontemi" aria-labelledby="support-options-title">
+        <div className="support-options-heading">
+          <div>
+            <div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> Size uygun destek</div>
+            <h2 id="support-options-title">Uzaktan ya da yerinde.<br /><span>İhtiyacınıza göre.</span></h2>
+          </div>
+          <p>Web, e-posta ve bulut işlerinde uzaktan destekle Türkiye genelindeyiz. Yerinde destek talebinizde konumunuzu yazın; uygunluğu birlikte netleştirelim.</p>
+        </div>
+        <div className="support-option-grid">
+          <a className="support-option-card" href="#iletisim">
+            <span className="support-option-index">01 / UZAKTAN</span>
+            <span className="support-option-icon" aria-hidden="true">↗</span>
+            <strong>Türkiye’nin her yerinden</strong>
+            <span>Web sitesi, e-posta, Microsoft 365, Google Workspace ve teknik danışmanlık.</span>
+            <span className="support-option-link">Uzaktan destek iste <Arrow /></span>
+          </a>
+          <a className="support-option-card support-option-onsite" href="#iletisim">
+            <span className="support-option-index">02 / YERİNDE</span>
+            <span className="support-option-icon" aria-hidden="true">⌖</span>
+            <strong>Konumunuza göre planlayalım</strong>
+            <span>Bilgisayar, yazıcı ve bağlantı sorunlarında ilçe bilginizi paylaşın; yerinde hizmet uygunluğunu dönüşte netleştirelim.</span>
+            <span className="support-option-link">Yerinde destek iste <Arrow /></span>
+          </a>
+        </div>
+      </section>
+
       <section className="audience-section section-shell" id="cozumler">
         <div className="section-heading">
           <div>
@@ -163,6 +191,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="references-section section-shell" id="referanslar" aria-labelledby="references-title">
+        <div className="section-heading">
+          <div><div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> Birlikte çalıştıklarımız</div><h2 id="references-title">İşimizin arkasında<br /><span>gerçek projeler var.</span></h2></div>
+          <p>Farklı sektörlerde yürüttüğümüz web, dijital altyapı ve teknik destek çalışmalarından seçili örnekler.</p>
+        </div>
+        <div className="reference-grid">
+          <a className="reference-card" href="https://hedeftakip.com.tr" target="_blank" rel="noreferrer">
+            <span className="reference-number">01</span><span className="reference-type">Araç takip · dijital altyapı</span>
+            <strong>Hedef Takip</strong><span className="reference-visit">Siteyi ziyaret et <Arrow diagonal /></span>
+          </a>
+          <a className="reference-card" href="https://znnetwork.com" target="_blank" rel="noreferrer">
+            <span className="reference-number">02</span><span className="reference-type">Kurumsal teknoloji · teknik destek</span>
+            <strong>ZNN Network</strong><span className="reference-visit">Siteyi ziyaret et <Arrow diagonal /></span>
+          </a>
+          <a className="reference-card" href="https://misirturlari.com.tr" target="_blank" rel="noreferrer">
+            <span className="reference-number">03</span><span className="reference-type">Web sitesi · dijital görünürlük</span>
+            <strong>Mısır Turları</strong><span className="reference-visit">Siteyi ziyaret et <Arrow diagonal /></span>
+          </a>
+        </div>
+        <p className="reference-note">Referans adları metin olarak kullanılmıştır; kurumsal logolar izin alınarak eklenebilir.</p>
+      </section>
+
       <section className="guide-section section-shell" id="rehberler">
         <div className="section-heading">
           <div><div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> Bilgi köşesi</div><h2>Dijital işler için<br /><span>kısa rehberler.</span></h2></div>
@@ -192,9 +242,21 @@ export default function HomePage() {
         <div className="approach-points"><div><span className="point-number">01</span><div><strong>İhtiyaç odaklı</strong><p>Önce ihtiyacı netleştirir, gereksiz adımlardan kaçınırız.</p></div></div><div><span className="point-number">02</span><div><strong>Anlaşılır iletişim</strong><p>Teknik konuları açık ve sade bir dille aktarırız.</p></div></div><div><span className="point-number">03</span><div><strong>Güvenli kurulum</strong><p>Güvenlik ve gizliliği her çözümün parçası görürüz.</p></div></div></div>
       </section>
 
+      <section className="process-section section-shell" id="surec" aria-labelledby="process-title">
+        <div className="section-heading">
+          <div><div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> Süreç baştan belli</div><h2 id="process-title">Talebinizden çözüme<br /><span>üç net adım.</span></h2></div>
+          <p>İşe başlamadan kapsamı ve ücretlendirmeyi netleştiririz. Onayınız olmadan çalışmaya başlamayız.</p>
+        </div>
+        <ol className="process-grid">
+          <li><span>01</span><strong>İhtiyacınızı anlatın</strong><p>Uzaktan mı, yerinde mi destek istediğinizi seçin ve sorunu kısaca yazın.</p></li>
+          <li><span>02</span><strong>Kapsamı birlikte netleştirelim</strong><p>Size uygun çözümü ve ücret bilgisini paylaşalım; karar sizde olsun.</p></li>
+          <li><span>03</span><strong>Çözümü uygulayıp teslim edelim</strong><p>İş tamamlandığında yapılanları anlaşılır biçimde aktaralım.</p></li>
+        </ol>
+      </section>
+
       <section className="contact-banner" id="iletisim">
         <div className="contact-inner">
-          <div className="contact-copy"><div className="eyebrow"><span className="eyebrow-line" /> İlk adım basit</div><h2>Birlikte doğru<br />çözümü bulalım.</h2><p>İhtiyacınızı anlatın; size uygun destek yolunu belirleyelim.</p><div className="contact-response"><span className="response-clock">30</span><span><strong>En geç 30 dakika</strong><small>içinde ilk dönüş hedefi</small></span></div><div className="contact-hours"><span className="status-dot" /> 7/24 destek yaklaşımı</div></div>
+          <div className="contact-copy"><div className="eyebrow"><span className="eyebrow-line" /> İlk adım basit</div><h2>Birlikte doğru<br />çözümü bulalım.</h2><p>Uzaktan destek Türkiye genelinde. Yerinde destek için il ve ilçenizi forma ekleyin; uygunluğu birlikte netleştirelim.</p><div className="contact-response"><span className="response-clock">30</span><span><strong>En geç 30 dakika</strong><small>içinde ilk dönüş hedefi</small></span></div><div className="contact-hours"><span className="status-dot" /> 7/24 destek yaklaşımı</div></div>
           <RequestForm />
         </div>
       </section>
