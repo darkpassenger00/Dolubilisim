@@ -13,6 +13,8 @@ type RequestDetails = {
   email: string;
   phone: string;
   preferredContact: string;
+  supportMethod: string;
+  location: string;
   message: string;
 };
 
@@ -24,6 +26,7 @@ export default function RequestForm() {
   const [service, setService] = useState("");
   const [messageLength, setMessageLength] = useState(0);
   const [preferredContact, setPreferredContact] = useState("E-posta");
+  const [supportMethod, setSupportMethod] = useState("Kararsızım");
   const phoneRequired = preferredContact !== "E-posta";
   const serviceOptions = getServicesForAudience(audience === "Bireysel" ? "individual" : "business");
 
@@ -52,10 +55,12 @@ export default function RequestForm() {
       email: String(values.get("email") || "").trim(),
       phone: String(values.get("phone") || "").trim(),
       preferredContact: String(values.get("preferredContact") || ""),
+      supportMethod: String(values.get("supportMethod") || ""),
+      location: String(values.get("location") || "").trim(),
       message: String(values.get("message") || "").trim(),
     };
 
-    const emptyField = !request.name ? "name" : !request.message ? "message" : phoneRequired && !request.phone ? "phone" : null;
+    const emptyField = !request.name ? "name" : !request.message ? "message" : phoneRequired && !request.phone ? "phone" : request.supportMethod === "Yerinde destek" && !request.location ? "location" : null;
     if (emptyField) {
       setDraftHref("");
       setStatus("Lütfen ad soyad, talep açıklaması ve gerekiyorsa telefon alanını doldurun. Yalnızca boşluk kullanılamaz.");
@@ -91,6 +96,13 @@ export default function RequestForm() {
         <label>Hizmet alanı <span className="optional-label">Zorunlu</span>
           <select name="service" value={service} onChange={(event) => setService(event.currentTarget.value)} required><option value="" disabled>Seçim yapın</option>{serviceOptions.map((option) => <option key={option.id}>{option.title}</option>)}<option>Diğer / Emin değilim</option></select>
         </label>
+        <label>Destek yöntemi
+          <select name="supportMethod" value={supportMethod} onChange={(event) => setSupportMethod(event.currentTarget.value)}><option>Kararsızım</option><option>Uzaktan destek</option><option>Yerinde destek</option></select>
+          <span className="optional-label">Uzaktan hizmet Türkiye genelinde sunulur.</span>
+        </label>
+        {supportMethod !== "Uzaktan destek" && <label className={supportMethod === "Yerinde destek" ? "form-wide" : ""}>İl / ilçe <span className="optional-label">{supportMethod === "Yerinde destek" ? "Yerinde destek için zorunlu" : "Yerinde destek düşünüyorsanız yazın"}</span>
+          <input name="location" maxLength={120} autoComplete="address-level2" placeholder="Örn. Çayırova / Kocaeli" required={supportMethod === "Yerinde destek"} />
+        </label>}
         <label>Ad soyad <span className="optional-label">Zorunlu</span>
           <input name="name" maxLength={120} autoComplete="name" placeholder="Adınız ve soyadınız" required />
         </label>
