@@ -209,6 +209,14 @@ export default function HomePage() {
             <span className="reference-number">03</span><span className="reference-type">Web sitesi · dijital görünürlük</span>
             <strong>Mısır Turları</strong><span className="reference-visit">Siteyi ziyaret et <Arrow diagonal /></span>
           </a>
+          <a className="reference-card" href="https://www.instagram.com/yoncahizmet/" target="_blank" rel="noreferrer">
+            <span className="reference-number">04</span><span className="reference-type">Yerel hizmet platformu · Instagram</span>
+            <strong>Yonca Hizmet</strong><span className="reference-visit">Instagram profilini ziyaret et <Arrow diagonal /></span>
+          </a>
+          <article className="reference-card reference-card-static">
+            <span className="reference-number">05</span><span className="reference-type">Oyun ve uygulama geliştirme</span>
+            <strong>Mirz Games</strong><span className="reference-static-note">Yaratıcı dijital projeler</span>
+          </article>
         </div>
         <p className="reference-note">Referans adları metin olarak kullanılmıştır; kurumsal logolar izin alınarak eklenebilir.</p>
       </section>
