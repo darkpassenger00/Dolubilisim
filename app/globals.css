@@ -316,3 +316,22 @@ a:focus-visible,button:focus-visible{outline:3px solid #83a0ff;outline-offset:4p
 .reference-card-static{cursor:default}
 .reference-card-static:hover{transform:none;border-color:#e4e8f0;box-shadow:none}
 .reference-static-note{display:block;margin-top:auto;padding-top:18px;color:#7b8799;font-size:13px;line-height:1.5}
+
+.reference-card-games{min-height:250px}
+.reference-card-games>strong{margin-top:18px}
+.game-project-link,.game-project-item{width:100%;min-width:0;display:flex;align-items:center;gap:12px}
+.game-project-link{margin-top:17px;padding:10px;border:1px solid #e4e8f0;border-radius:7px;background:#fff;transition:border-color .18s,background .18s}
+.game-project-link:hover{border-color:#c3cff6;background:#f9faff}
+.game-project-link:focus-visible{outline:3px solid #83a0ff;outline-offset:3px}
+.game-project-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#ffcf4d,#ff7c53);color:#fff;font-size:15px;box-shadow:0 5px 12px #f18c5140}
+.game-project-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px}
+.game-project-copy>span{color:#1c2b43;font-size:14px;font-weight:700}
+.game-project-copy small{color:#77849a;font-size:11px;line-height:1.4}
+.game-project-link>.arrow{font-size:16px}
+.game-project-item{margin-top:10px;padding:0 10px;min-height:60px}
+.game-project-item img{flex:none;border-radius:12px;object-fit:cover}
+@media(max-width:760px){
+ .reference-card-games{min-height:250px}
+ .game-project-copy>span{font-size:14px}
+ .game-project-copy small{font-size:12px}
+}
