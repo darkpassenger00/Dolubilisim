@@ -256,3 +256,82 @@ a:focus-visible,button:focus-visible{outline:3px solid #83a0ff;outline-offset:4p
 .guide-toc li,.guide-sources a{font-size:16px;line-height:1.6}
 .guide-toc a{display:flex;align-items:center;min-height:44px;padding:6px 0}
 .guide-sources a{min-height:44px;padding:6px 0}
+
+
+/* Service type, social proof and a clear request journey. */
+.support-options{padding-top:74px;padding-bottom:82px;background:#f8f9fc}
+.support-options-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;margin-bottom:25px}
+.support-options-heading h2{margin:16px 0 0;font-size:clamp(34px,4vw,48px);line-height:1.08;letter-spacing:-.06em}
+.support-options-heading h2 span{color:var(--blue)}
+.support-options-heading>p{max-width:430px;margin:0 0 4px;color:#6e7b90;font-size:15px;line-height:1.75}
+.support-option-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.support-option-card{position:relative;min-height:230px;padding:24px 26px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid #e2e7f0;border-radius:9px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.support-option-card:hover{transform:translateY(-3px);border-color:#c2cff9;box-shadow:0 16px 34px #1b2f5510}
+.support-option-index,.reference-type{color:#7887a0;font-size:11px;font-weight:700;letter-spacing:.1em}
+.support-option-icon{position:absolute;right:24px;top:19px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#edf1ff;color:var(--blue);font-size:23px}
+.support-option-onsite .support-option-icon{background:#edf8f1;color:#32a36a}
+.support-option-card>strong{margin:26px 0 9px;color:#182740;font-size:23px;letter-spacing:-.04em}
+.support-option-card>span:not(.support-option-index):not(.support-option-icon):not(.support-option-link){max-width:470px;color:#718097;font-size:14px;line-height:1.7}
+.support-option-link{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;color:#3557ba;font-size:13px;font-weight:700}
+.references-section{padding-top:90px;padding-bottom:86px;background:#fff}
+.reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reference-card{min-height:210px;position:relative;padding:22px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid #e4e8f0;border-radius:8px;background:linear-gradient(150deg,#fff,#f7f9fd);transition:transform .2s,border-color .2s,box-shadow .2s}
+.reference-card:hover{transform:translateY(-3px);border-color:#c3cff6;box-shadow:0 14px 30px #192a4c10}
+.reference-card:focus-visible{outline:3px solid #83a0ff;outline-offset:3px}
+.reference-number{position:absolute;right:19px;top:16px;color:#d4dbe7;font:700 12px var(--font-display)}
+.reference-type{max-width:80%;margin-top:8px;font-size:10px;letter-spacing:.06em}
+.reference-card>strong{margin-top:27px;color:#182740;font:700 25px var(--font-display);letter-spacing:-.05em}
+.reference-visit{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;color:#3557ba;font-size:13px;font-weight:700}
+.reference-note{margin:14px 0 0;color:#8792a3;font-size:12px;line-height:1.6}
+.process-section{padding-top:88px;padding-bottom:94px;background:#f2f5f9}
+.process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:none}
+.process-grid li{min-height:190px;padding:22px;background:#fff;border:1px solid #e4e8f0;border-radius:8px}
+.process-grid li>span{display:block;color:var(--blue);font:700 12px var(--font-display);letter-spacing:.1em}
+.process-grid li>strong{display:block;margin-top:24px;color:#1b2941;font-size:18px;line-height:1.35}
+.process-grid li>p{margin:9px 0 0;color:#718097;font-size:14px;line-height:1.7}
+.main-nav{gap:22px}
+@media(min-width:761px) and (max-width:1120px){.main-nav{gap:13px;font-size:12px}.header-cta{gap:8px;padding:0 10px;font-size:12px}}
+@media(max-width:760px){
+ .support-options{padding:56px 22px 62px}
+ .support-options-heading{display:block;margin-bottom:19px}
+ .support-options-heading h2{font-size:36px}
+ .support-options-heading>p{margin-top:14px;font-size:14px}
+ .support-option-grid{grid-template-columns:1fr;gap:10px}
+ .support-option-card{min-height:210px;padding:20px}
+ .support-option-card>strong{font-size:21px}
+ .support-option-card>span:not(.support-option-index):not(.support-option-icon):not(.support-option-link){font-size:14px}
+ .references-section{padding-top:65px;padding-bottom:63px}
+ .reference-grid{grid-template-columns:1fr;gap:10px}
+ .reference-card{min-height:175px;padding:19px}
+ .reference-card>strong{font-size:23px}
+ .reference-type{font-size:10px}
+ .reference-note{font-size:12px}
+ .process-section{padding-top:64px;padding-bottom:68px}
+ .process-grid{grid-template-columns:1fr;gap:10px}
+ .process-grid li{min-height:0;padding:19px}
+ .process-grid li>strong{margin-top:14px;font-size:17px}
+ .process-grid li>p{font-size:14px}
+}
+
+.reference-card-static{cursor:default}
+.reference-card-static:hover{transform:none;border-color:#e4e8f0;box-shadow:none}
+.reference-static-note{display:block;margin-top:auto;padding-top:18px;color:#7b8799;font-size:13px;line-height:1.5}
+
+.reference-card-games{min-height:250px}
+.reference-card-games>strong{margin-top:18px}
+.game-project-link,.game-project-item{width:100%;min-width:0;display:flex;align-items:center;gap:12px}
+.game-project-link{margin-top:17px;padding:10px;border:1px solid #e4e8f0;border-radius:7px;background:#fff;transition:border-color .18s,background .18s}
+.game-project-link:hover{border-color:#c3cff6;background:#f9faff}
+.game-project-link:focus-visible{outline:3px solid #83a0ff;outline-offset:3px}
+.game-project-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#ffcf4d,#ff7c53);color:#fff;font-size:15px;box-shadow:0 5px 12px #f18c5140}
+.game-project-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px}
+.game-project-copy>span{color:#1c2b43;font-size:14px;font-weight:700}
+.game-project-copy small{color:#77849a;font-size:11px;line-height:1.4}
+.game-project-link>.arrow{font-size:16px}
+.game-project-item{margin-top:10px;padding:0 10px;min-height:60px}
+.game-project-item img{flex:none;border-radius:12px;object-fit:cover}
+@media(max-width:760px){
+ .reference-card-games{min-height:250px}
+ .game-project-copy>span{font-size:14px}
+ .game-project-copy small{font-size:12px}
+}
