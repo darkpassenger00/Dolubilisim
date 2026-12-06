@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { audienceMix, services, supportPromise } from "../lib/site-content.mjs";
 import { seoGuides } from "../lib/seo-guides.mjs";
 import { createGuideSearchIndex } from "../lib/search-guides.mjs";
@@ -213,9 +214,18 @@ export default function HomePage() {
             <span className="reference-number">04</span><span className="reference-type">Yerel hizmet platformu · Instagram</span>
             <strong>Yonca Hizmet</strong><span className="reference-visit">Instagram profilini ziyaret et <Arrow diagonal /></span>
           </a>
-          <article className="reference-card reference-card-static">
-            <span className="reference-number">05</span><span className="reference-type">Oyun ve uygulama geliştirme</span>
-            <strong>Mirz Games</strong><span className="reference-static-note">Yaratıcı dijital projeler</span>
+          <article className="reference-card reference-card-static reference-card-games">
+            <span className="reference-number">05</span><span className="reference-type">Oyun stüdyosu</span>
+            <strong>Mirz Games</strong>
+            <a className="game-project-link" href="https://play.google.com/store/apps/details?id=com.mirzgames.balloonblast" target="_blank" rel="noreferrer">
+              <span className="game-project-icon" aria-hidden="true">▶</span>
+              <span className="game-project-copy"><span>Balloon Blast</span><small>Google Play'de görüntüle</small></span>
+              <Arrow diagonal />
+            </a>
+            <div className="game-project-item">
+              <Image src="/images/kutpulse-icon.webp" alt="KutPulse oyun ikonu" width={56} height={56} sizes="56px" />
+              <span className="game-project-copy"><span>KutPulse</span><small>Oyun projesi</small></span>
+            </div>
           </article>
         </div>
         <p className="reference-note">Referans adları metin olarak kullanılmıştır; kurumsal logolar izin alınarak eklenebilir.</p>
