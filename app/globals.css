@@ -312,3 +312,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #83a0ff;outline-offset:4p
  .process-grid li>strong{margin-top:14px;font-size:17px}
  .process-grid li>p{font-size:14px}
 }
+
+.reference-card-static{cursor:default}
+.reference-card-static:hover{transform:none;border-color:#e4e8f0;box-shadow:none}
+.reference-static-note{display:block;margin-top:auto;padding-top:18px;color:#7b8799;font-size:13px;line-height:1.5}
