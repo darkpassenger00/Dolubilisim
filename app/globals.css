@@ -256,3 +256,45 @@ a:focus-visible,button:focus-visible{outline:3px solid #83a0ff;outline-offset:4p
 .guide-toc li,.guide-sources a{font-size:16px;line-height:1.6}
 .guide-toc a{display:flex;align-items:center;min-height:44px;padding:6px 0}
 .guide-sources a{min-height:44px;padding:6px 0}
+
+
+/* DOLU_WEB_PACKAGES_V1 */
+.web-packages{background:#fff;padding-top:34px;padding-bottom:42px;scroll-margin-top:88px}
+.web-packages-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:23px}
+.web-packages-heading h2{font:600 clamp(26px,3vw,43px)/1.14 var(--font-display);letter-spacing:-.045em;margin:12px 0 0;color:var(--ink)}
+.web-packages-heading h2 span{color:var(--blue)}
+.web-packages-heading>p{color:var(--muted);font-size:13px;line-height:1.65;max-width:290px;margin:0}
+.web-packages-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.web-package-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:28px 23px 20px;border:1px solid #dfe5ef;border-radius:12px;background:#fff;box-shadow:0 8px 30px #16254b08;transition:border-color .18s,box-shadow .18s,transform .18s}
+.web-package-card:hover{transform:translateY(-3px);border-color:#a8b8fa;box-shadow:0 12px 32px #16254b12}
+.web-package-featured{border:2px solid var(--blue);padding:27px 22px 19px;background:linear-gradient(145deg,#f6f8ff,#fff 65%);box-shadow:0 10px 35px #4169f51c}
+.web-package-badge{position:absolute;top:-11px;right:14px;background:var(--blue);color:#fff;padding:5px 9px;border-radius:5px;font-size:9px;font-weight:700;letter-spacing:.06em}
+.web-package-card h3{font-size:23px;letter-spacing:-.035em;margin:0 0 5px;color:var(--ink)}
+.web-package-desc{font-size:12px;color:var(--muted);margin:0 0 18px}
+.web-package-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.web-package-price strong{font-size:clamp(28px,3.2vw,43px);font-weight:750;letter-spacing:-.055em;color:var(--ink);white-space:nowrap}
+.web-package-price>span{font-size:11px;color:var(--muted)}
+.web-package-card ul{list-style:none;padding:0;margin:17px 0 22px;display:grid;gap:10px;flex:1;align-content:start}
+.web-package-card li{display:flex;gap:8px;color:#43536b;font-size:12px;line-height:1.55}
+.web-package-card li::before{content:"✓";color:#315de5;font-weight:700;flex:none}
+.web-package-cta{display:flex;align-items:center;justify-content:space-between;min-height:45px;padding:10px 15px;border:1px solid #d7dff0;border-radius:6px;font-size:13px;font-weight:700;color:var(--ink);transition:background .18s,color .18s}
+.web-package-featured .web-package-cta,.web-package-cta:hover{background:var(--blue);border-color:var(--blue);color:white}
+.web-package-cta:focus-visible{outline:3px solid #7892ff;outline-offset:3px}
+.web-packages-note{font-size:11px;line-height:1.65;color:var(--muted);margin:15px 0 0}
+@media(min-width:1051px){.hero{min-height:0;padding-top:clamp(40px,4.5vw,70px);padding-bottom:30px}}
+@media(max-width:760px){.web-packages{padding-top:24px;padding-bottom:32px}.web-packages-heading{display:block}.web-packages-heading>p{margin-top:12px}.web-packages-grid{grid-template-columns:1fr;gap:20px}.web-package-card{padding:24px 20px}.web-package-featured{padding:23px 19px}.web-package-price strong{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.web-package-card,.web-package-cta{transition:none}.web-package-card:hover{transform:none}}
+
+
+/* DOLU_ANALYTICS_V1 */
+.dolu-cookie{position:fixed;right:18px;bottom:18px;z-index:1000;font-family:var(--font-body);color:var(--ink)}
+.dolu-cookie-panel{width:min(380px,calc(100vw - 36px));max-height:calc(100dvh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:0 12px 45px #17264030}
+.dolu-cookie-panel h2{font-size:18px;margin:0 0 10px}.dolu-cookie-panel p{font-size:12px;line-height:1.65;margin:0 0 10px;color:#526075}
+.dolu-cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.dolu-cookie-actions button,.dolu-cookie-toggle{font:600 12px var(--font-body);border:1px solid var(--blue);background:var(--blue);color:#fff;min-height:44px;border-radius:6px;cursor:pointer;padding:9px 14px}
+.dolu-cookie-toggle{color:var(--ink);background:#fff;border-color:var(--line);box-shadow:0 4px 18px #17264018;min-height:36px}.dolu-cookie-close{display:block;margin:10px auto 0;background:none;border:0;color:#526075;text-decoration:underline;cursor:pointer}.dolu-cookie button:focus-visible{outline:3px solid #7892ff;outline-offset:3px}
+@media(max-width:500px){.dolu-cookie{right:12px;bottom:12px}.dolu-cookie-panel{width:calc(100vw - 24px)}}
+
+/* DOLU_LEGAL_DRAFT_V1 */
+.dolu-legal-footer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;background:#172640;color:#e8eefc;padding:20px 22px 80px;font-size:12px;border-top:1px solid #ffffff20}
+.dolu-legal-footer a,.dolu-legal-footer button{color:inherit;text-decoration:underline;text-underline-offset:3px}.dolu-legal-footer button,.dolu-legal button{border:0;background:transparent;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;padding:0}
+.dolu-legal{max-width:900px;margin:0 auto;padding:60px 24px 80px;line-height:1.8;color:var(--ink)}.dolu-legal h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:20px 0}.dolu-legal h2{font-size:21px;margin:30px 0 8px}.dolu-legal p{color:#46546b;font-size:15px}.dolu-legal a,.dolu-legal button,.dolu-form-legal a,.dolu-cookie-panel a{color:#3158db;text-decoration:underline;text-underline-offset:3px}.dolu-legal-draft{border:1px solid #e0b56b;background:#fffaed;padding:12px 16px;border-radius:8px}.dolu-legal-table{overflow-x:auto}.dolu-legal table{width:100%;border-collapse:collapse;font-size:13px}.dolu-legal th,.dolu-legal td{text-align:left;padding:12px;border:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.dolu-form-legal{margin:0 0 12px!important;font-size:11px!important}.dolu-legal-footer :focus-visible,.dolu-legal :focus-visible{outline:2px solid #7892ff;outline-offset:3px}

@@ -151,7 +151,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         )}
         <aside className="guide-article-cta">
           <strong>Yardım mı gerekiyor?</strong>
-          <p>İhtiyacınızı formda anlatın; talep e-posta uygulamanızda taslak olarak açılır.</p>
+          <p>İhtiyacınızı formda anlatın; talebiniz doğrudan destek ekibimize iletilir.</p>
           <a href="/#iletisim">Destek talebi oluştur <span aria-hidden="true">↗</span></a>
         </aside>
         <nav aria-label="Rehber gezinme"><a className="button button-secondary" href="#rehber-baslangici">Rehberin başına dön <span aria-hidden="true">↑</span></a></nav>

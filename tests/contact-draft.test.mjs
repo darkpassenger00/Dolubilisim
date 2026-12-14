@@ -35,9 +35,11 @@ test("encodes visitor-provided content into the body, not mail headers", () => {
   assert.equal(draft.includes("&Bcc="), false);
 });
 
-test("request form keeps a retry link for browsers without a working mail handler", () => {
-  assert.match(requestForm, /const \[draftHref, setDraftHref\] = useState\(""\)/);
-  assert.match(requestForm, /setDraftHref\(href\)/);
-  assert.match(requestForm, /href=\{draftHref\}[\s\S]*?E-posta taslağını yeniden aç/);
+test("request form submits JSON and only confirms success after the PHP endpoint confirms it", () => {
+  assert.match(requestForm, /fetch\("\/support\.php",\s*\{[\s\S]*?method:\s*"POST"[\s\S]*?"Content-Type":\s*"application\/json"[\s\S]*?body:\s*JSON\.stringify\(request\)/);
+  assert.match(requestForm, /if \(!response\.ok \|\| result\?\.success !== true\)\s*\{[\s\S]*?return;\s*\}[\s\S]*?form\.reset\(\)/);
+  assert.match(requestForm, /if \(submitting\.current\) return;/);
+  assert.match(requestForm, /catch\s*\{[\s\S]*?Gönderim sonucu doğrulanamadı[\s\S]*?destek@dolubilisim\.com/);
+  assert.match(requestForm, /finally\s*\{[\s\S]*?submitting\.current = false;[\s\S]*?setIsSubmitting\(false\)/);
   assert.match(requestForm, /role="status" aria-live="polite"/);
 });

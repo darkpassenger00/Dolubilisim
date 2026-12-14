@@ -18,11 +18,12 @@ test("service request prefill chooses a compatible audience and exact service", 
 
 test("service detail CTAs pass the current service into the request form", () => {
   assert.match(servicePage, /href=\{`\/?\?hizmet=\$\{service\.id\}#iletisim`\}/);
-  assert.match(requestForm, /getServiceRequestPrefill\(new URLSearchParams\(window\.location\.search\)\.get\("hizmet"\), services\)/);
+  assert.match(requestForm, /getServiceRequestPrefill\(params\.get\("hizmet"\), services\)/);
+  assert.match(requestForm, /const params = new URLSearchParams\(window\.location\.search\)/);
   assert.match(requestForm, /setService\(prefill\.service\)/);
 });
 
-test("content guide documents the stable service-to-request URL and manual email send", () => {
+test("content guide documents the stable service-to-request URL and direct form submission", () => {
   assert.match(contentGuide, /\/?\?hizmet=<hizmet-id>#iletisim/);
-  assert.match(contentGuide, /form e-posta taslağı oluşturur, mesajı kendiliğinden göndermez/);
+  assert.match(contentGuide, /form yalnızca ziyaretçi gönderdiğinde PHP üzerinden destek ekibine iletilir/);
 });

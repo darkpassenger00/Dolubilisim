@@ -65,7 +65,7 @@ export default function HomePage() {
             <a className="button button-primary" href="#iletisim">Hızlı destek talebi aç <Arrow /></a>
             <a className="text-link" href="#hizmetler">Hizmetleri keşfet <Arrow /></a>
           </div>
-          <p className="hero-request-note">Talebiniz e-posta taslağı olarak açılır; göndermeyi siz onaylarsınız.</p>
+          <p className="hero-request-note">Talebiniz doğrudan destek ekibimize iletilir.</p>
           <SupportLinks variant="hero" />
           <div className="hero-proof">
             <div className="proof-icon"><span>24</span><span>/7</span></div>
@@ -103,12 +103,37 @@ export default function HomePage() {
         <div className="hero-side-note">Dijital hayatınızda<br />daha az karmaşa.</div>
       </section>
 
+      {/* DOLU_WEB_PACKAGES_V1 */}
+      <section className="web-packages section-shell" id="paketler" aria-labelledby="web-packages-title">
+        <div className="web-packages-heading">
+          <div><div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> WEB TASARIM · NET KAPSAM</div>
+          <h2 id="web-packages-title">İşinize uygun <span>web sitesi paketi.</span></h2></div>
+          <p>Tek seferlik web tasarım ücreti. İhtiyacınıza göre paketinizi seçin.</p>
+        </div>
+        <div className="web-packages-grid">
+          {[
+            { id: "baslangic", title: "Başlangıç", price: "4.999", desc: "Dijitalde ilk adımınız", items: ["Markanıza özel tek sayfa tasarım", "Mobil ve tablet uyumu", "Hizmet ve iletişim alanı", "WhatsApp ve telefon bağlantıları", "Search Console ve temel SEO"] },
+            { id: "orta", title: "Orta", price: "8.999", desc: "Büyüyen işletmeler için", items: ["5 sayfaya kadar özel tasarım", "Hizmet veya ürün tanıtımı", "Gelişmiş iletişim ve teklif formu", "WhatsApp ve Google Maps bağlantıları", "Search Console, site haritası ve sayfa bazlı SEO"] },
+            { id: "profesyonel", title: "Profesyonel", price: "14.999", desc: "Gelişmiş kurumsal web sitesi", items: ["10 sayfaya kadar özel tasarım", "Blog veya portföy bölümü", "Teknik SEO ve hız iyileştirmesi", "Google Analytics kurulumu", "Yayın öncesi kontrol ve destek"] }
+          ].map((plan) => (
+            <article key={plan.id} className={`web-package-card${plan.id === "orta" ? " web-package-featured" : ""}`}>
+              {plan.id === "orta" && <span className="web-package-badge">ÖNERİLEN PAKET</span>}
+              <h3>{plan.title}</h3><p className="web-package-desc">{plan.desc}</p>
+              <div className="web-package-price"><strong>₺{plan.price}</strong><span>tek seferlik</span></div>
+              <ul>{plan.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <a className="web-package-cta" href={`/?hizmet=web-design&paket=${plan.id}#iletisim`}>Teklif al <span aria-hidden="true">→</span></a>
+            </article>
+          ))}
+        </div>
+        <p className="web-packages-note">Alan adı, hosting ve ücretli lisanslar dahil değildir. Ek özellikler ayrıca fiyatlandırılır. Google sıralaması garanti edilmez.</p>
+      </section>
+
       <div className="trust-strip" aria-label="Destek özellikleri">
         <span><strong>{supportPromise.availability}</strong> tüm hizmetlerde destek</span>
         <span className="strip-separator">✳</span>
         <span>En geç <strong>{supportPromise.firstResponseMinutes} dakika</strong> içinde ilk dönüş</span>
         <span className="strip-separator">✳</span>
-        <span>Talep formu <strong>e-posta taslağı</strong> açar</span>
+        <span>Talep formu <strong>doğrudan destek</strong> ekibine ulaşır</span>
         <span className="strip-separator">✳</span>
         <span>Bireysel ve <strong>kurumsal</strong> çözümler</span>
       </div>

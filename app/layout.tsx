@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AnalyticsConsent from "./analytics-consent";
+import LegalFooter from "./legal-footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dolubilisim.com"),
@@ -34,6 +36,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">Ana içeriğe geç</a>
         <div className="neon-entry-glow" aria-hidden="true" />
         {children}
+        <LegalFooter />
+        <AnalyticsConsent />
       </body>
     </html>
   );

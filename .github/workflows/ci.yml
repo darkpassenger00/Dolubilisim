@@ -2,9 +2,12 @@ name: Website checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, local-update]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   verify:

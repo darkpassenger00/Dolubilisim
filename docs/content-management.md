@@ -16,7 +16,7 @@ Yeni `id` değerini değiştirmek mevcut bağlantıları etkiler. Her hizmetin e
 
 ### Hizmet sayfasından destek talebine geçiş
 
-Hizmet detay sayfasındaki destek bağlantıları `/?hizmet=<hizmet-id>#iletisim` biçimini kullanır. `hizmet` değeri katalogdaki sabit `id` ile eşleştiğinde talep formu hizmeti ve uygun müşteri türünü otomatik seçer. Örneğin `/?hizmet=microsoft-365#iletisim` bağlantısı Kurumsal ve Microsoft 365 seçimini hazırlar. `both` kapsamındaki ortak hizmetler formda Bireysel seçimiyle açılır; ziyaretçi müşteri türünü değiştirebilir. Otomatik seçim sadece formu kolaylaştırır: form e-posta taslağı oluşturur, mesajı kendiliğinden göndermez.
+Hizmet detay sayfasındaki destek bağlantıları `/?hizmet=<hizmet-id>#iletisim` biçimini kullanır. `hizmet` değeri katalogdaki sabit `id` ile eşleştiğinde talep formu hizmeti ve uygun müşteri türünü otomatik seçer. Örneğin `/?hizmet=microsoft-365#iletisim` bağlantısı Kurumsal ve Microsoft 365 seçimini hazırlar. `both` kapsamındaki ortak hizmetler formda Bireysel seçimiyle açılır; ziyaretçi müşteri türünü değiştirebilir. Otomatik seçim sadece formu kolaylaştırır: form yalnızca ziyaretçi gönderdiğinde PHP üzerinden destek ekibine iletilir.
 
 ## Rehber ekleme veya düzenleme
 
@@ -41,4 +41,4 @@ Rehber içeriği ana sayfadaki rehber kartına, statik rehber sayfasına, arama 
 
 ## İletişim bilgileri
 
-Resmî e-posta, telefon ve WhatsApp bilgilerini doğrulamadan içeriklere eklemeyin. Destek bilgileri `.env.example` içinde açıklanan `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_SUPPORT_PHONE` ve `NEXT_PUBLIC_WHATSAPP_NUMBER` değişkenlerinden yapılandırılır. Değerler boşken telefon bağlantıları gösterilmez ve talep formu alıcı adresi boş olan bir e-posta taslağı açar.
+Resmî e-posta, telefon ve WhatsApp bilgilerini doğrulamadan içeriklere eklemeyin. Telefon ve WhatsApp bağlantıları `.env.example` içinde açıklanan `NEXT_PUBLIC_SUPPORT_PHONE` ve `NEXT_PUBLIC_WHATSAPP_NUMBER` değişkenleri ile yapılandırılır. Değerler boşken bu bağlantılar gösterilmez. Talep formu `/support.php` adresine JSON gönderir; alıcı ve SMTP yapılandırması sunucu tarafında tutulur. SMTP kimlik bilgileri Git deposuna eklenmemelidir.

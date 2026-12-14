@@ -7,12 +7,12 @@ const homepage = await readFile(new URL("../app/page.tsx", import.meta.url), "ut
 const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 const supportLinks = await readFile(new URL("../app/support-links.tsx", import.meta.url), "utf8");
 
-test("homepage makes 24/7 support and a fast email-draft request visible in the hero", () => {
+test("homepage makes 24/7 support and a direct support request visible in the hero", () => {
   assert.match(homepage, /Bireysel ve kurumsal destek[\s\S]*?7\/24/);
   assert.match(homepage, /href="#iletisim"[^>]*>[\s\S]*?Hızlı destek talebi aç/);
-  assert.match(homepage, /Talebiniz e-posta taslağı olarak açılır; göndermeyi siz onaylarsınız/);
+  assert.match(homepage, /Talebiniz doğrudan destek ekibimize iletilir/);
   assert.equal(supportPromise.availability, "24/7");
-  assert.equal(supportPromise.requestFlow, "email-draft");
+  assert.equal(supportPromise.requestFlow, "direct-email");
 });
 
 test("configured phone and WhatsApp shortcuts are available beside the homepage request CTA", () => {
