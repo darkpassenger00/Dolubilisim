@@ -1,4 +1,4 @@
-name: Website checks
+name: Website checks and deployment
 
 on:
   push:
@@ -21,3 +21,41 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/local-update'
+        with:
+          name: website-build
+          path: out/
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy-test:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/local-update'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: dolubilisim-deploy-test
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-test
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: website-build
+          path: ${{ runner.temp }}/website-build
+
+      - name: Publish static website
+        run: |
+          test -f "$RUNNER_TEMP/website-build/index.html"
+          rsync -a --delete --exclude='/.git' "$RUNNER_TEMP/website-build/" ./
+          echo "$GITHUB_SHA" > deploy-check.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Automatic test deployment"
+          git push origin HEAD:deploy-test
