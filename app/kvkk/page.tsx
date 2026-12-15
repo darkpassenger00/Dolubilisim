@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "KVKK Aydınlatma Metni | Dolubilişim", robots: { index: false, follow: false } };
+export default function LegalPage() {
+  return <main id="main-content" className="dolu-legal">
+    <a href="/">← Ana sayfaya dön</a>
+    <h1>KVKK Aydınlatma Metni</h1>
+    <p>Güncelleme: 15 Aralık 2026</p>
+    <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında Dolubilişim web sitesi ziyaretçilerine ve destek veya teklif talebinde bulunan kişilere yöneliktir.</p>
+    <h2>1. Veri sorumlusu</h2><p>Dolubilişim adıyla bireysel faaliyet gösteren Sinan Topal. İletişim: <a href="mailto:info@dolubilisim.com">info@dolubilisim.com</a>.</p>
+    <h2>2. İşlenen veriler, amaçlar ve hukuki sebepler</h2><p>Ad soyad, e-posta, telefon (iletişim tercihine göre), müşteri türü, hizmet seçimi, öncelik, iletişim tercihi ve talep açıklaması; talebin değerlendirilmesi, teklif hazırlanması ve sözleşme öncesi iletişim için işlenir. Sözleşmenin kurulması veya ifasıyla doğrudan ilgili ve gerekli işlemlerde Kanun m.5/2-c; bilgi güvenliği ve kötüye kullanımın önlenmesinde temel hak ve özgürlüklere zarar vermemek koşuluyla m.5/2-f; yasal yükümlülüklerin yerine getirilmesinde gerekli olduğunda m.5/2-ç esas alınır.</p>
+    <h2>3. Toplama yöntemi ve alıcılar</h2><p>Veriler web formu, e-posta ve sunucu erişim kayıtları üzerinden elektronik ortamda elde edilir. Barındırma ve posta hizmeti Gnet İnternet Telekomünikasyon A.Ş. tarafından Türkiye'de sağlanır. E-posta iletimi ve filtreleme için Türkiye dışındaki MailChannels ve Sendmetric gibi hizmetlerden yararlanılabilir; sağlayıcılar değişebilir. Hosting firmasının açıklamasına göre bu katmanda mesajlar transit işlenir ve kalıcı olarak saklanmaz. Aktarımın Kanun m.9 kapsamındaki güvencesi ayrıca değerlendirilmelidir. Yetkili kamu kurumlarına yalnızca ilgili hukuki yükümlülükler kapsamında veri aktarılabilir. Google Analytics etkin değildir.</p>
+    <h2>4. Saklama</h2><p>Hosting sağlayıcısının bildirimine göre web erişim kayıtları yaklaşık 30 gün tutulur. Talep ve posta kayıtları, talebin değerlendirilmesi ve varsa hizmetin yürütülmesi için gerekli olduğu süre ile uygulanabilir hukuki saklama yükümlülükleri dikkate alınarak yönetilir.</p>
+    <h2>5. Kanun m.11 kapsamındaki haklar</h2><p>Veri işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, işleme amacını ve amaca uygun kullanımı öğrenme, yurt içi ve yurt dışındaki alıcıları öğrenme, eksik veya yanlış verilerin düzeltilmesini isteme, şartları oluştuğunda silme veya yok etmeyi isteme, düzeltme ve silme işlemlerinin alıcılara bildirilmesini isteme, yalnızca otomatik analiz sonucu aleyhe ortaya çıkan sonuca itiraz etme ve hukuka aykırı işleme nedeniyle zararın giderilmesini isteme haklarına sahipsiniz.</p>
+    <h2>6. Başvuru</h2><p>Kanun m.13 ve ilgili Tebliğ kapsamında daha önce bildirdiğiniz ve kayıtlarımızda bulunan e-posta adresinizden info@dolubilisim.com adresine başvurabilirsiniz. Diğer mevzuata uygun başvuru yöntemleri için bu adresten bilgi alabilirsiniz. Başvurular kanuni süre içinde, en geç 30 gün içinde sonuçlandırılır. Genel destek formuna kimlik belgesi, parola veya doğrulama kodu yüklemeyin.</p>
+  </main>;
+}

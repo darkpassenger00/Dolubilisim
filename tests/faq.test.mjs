@@ -7,7 +7,7 @@ const homepage = await readFile(new URL("../app/page.tsx", import.meta.url), "ut
 
 test("FAQ explains the request, response time, channels and service scope", () => {
   const allText = faqItems.map(({ question, answer }) => `${question} ${answer}`).join(" ");
-  for (const phrase of ["e-posta taslağı", "30 dakika", "WhatsApp", "SharePoint", "açık rızası", "danışmanlık"]) {
+  for (const phrase of ["talebiniz doğrudan destek ekibimize iletilir", "30 dakika", "WhatsApp", "SharePoint", "açık rızası", "danışmanlık"]) {
     assert.ok(allText.includes(phrase), `FAQ is missing ${phrase}`);
   }
   assert.match(homepage, /faqItems\.map/);

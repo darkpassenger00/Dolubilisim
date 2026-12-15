@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { services } from "../lib/site-content.mjs";
 import { seoGuides } from "../lib/seo-guides.mjs";

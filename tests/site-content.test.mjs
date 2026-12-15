@@ -45,7 +45,7 @@ test("request form only offers audience-matched and shared services", () => {
   assert.match(requestForm, /setService\(""\)/);
 });
 
-test("request form keeps email-draft messages concise and shows a live character count", () => {
+test("request form keeps support messages concise and shows a live character count", () => {
   assert.match(requestForm, /maxLength=\{1800\}/);
   assert.match(requestForm, /setMessageLength\(event\.currentTarget\.value\.length\)/);
   assert.match(requestForm, /aria-live="polite">\{messageLength\}\/1800 karakter/);
@@ -69,5 +69,5 @@ test("family safety service makes consent and child controls explicit", () => {
 test("support promises remain consistent with the approved service brief", () => {
   assert.equal(supportPromise.firstResponseMinutes, 30);
   assert.equal(supportPromise.availability, "24/7");
-  assert.equal(supportPromise.requestFlow, "email-draft");
+  assert.equal(supportPromise.requestFlow, "direct-email");
 });
