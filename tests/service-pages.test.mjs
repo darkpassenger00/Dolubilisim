@@ -26,7 +26,7 @@ test("every catalogue service is linked from the homepage and included in the si
   assert.match(home, /<ServiceDiscovery services=\{serviceDiscoveryIndex\}\s*\/>/);
   assert.match(serviceDiscovery, /results\.map\(/);
   assert.match(serviceDiscovery, /href=\{`\/hizmetler\/\$\{service\.id\}`\}/);
-  assert.match(sitemap, /services\.map\(\(service\) => \(\{[\s\S]*?url: `\$\{siteUrl\}\/hizmetler\/\$\{service\.id\}`/);
+  assert.match(sitemap, /services\.map\(\(service\) => \(\{[\s\S]*?url: `\$\{siteUrl\}\/hizmetler\/\$\{service\.id\}\/`/);
   assert.ok(services.length >= 7);
 });
 
@@ -42,7 +42,7 @@ test("related service recommendations resolve from catalogue data and render lin
     assert.ok(related.every((item) => item.id !== service.id));
   }
   assert.match(route, /getRelatedServices\(service\.id\)/);
-  assert.match(route, /className="related-service-card" href=\{`\/hizmetler\/\$\{relatedService\.id\}`\}/);
+  assert.match(route, /className="related-service-card" href=\{`\/hizmetler\/\$\{relatedService\.id\}\/`\}/);
   assert.match(route, /aria-labelledby="related-services-title"/);
 });
 
