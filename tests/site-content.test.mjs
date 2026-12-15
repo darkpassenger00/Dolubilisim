@@ -38,7 +38,7 @@ test("email setup serves both audiences and social media support is explicit", (
 test("request form only offers audience-matched and shared services", () => {
   const individual = getServicesForAudience("individual").map(({ id }) => id);
   const business = getServicesForAudience("business").map(({ id }) => id);
-  assert.deepEqual(individual, ["computer-support", "email-setup", "family-safety", "backup-recovery", "security-consulting"]);
+  assert.deepEqual(individual, ["computer-support", "email-setup", "family-safety", "backup-recovery", "web-design", "security-consulting"]);
   assert.deepEqual(business, ["email-setup", "web-design", "social-media", "microsoft-365", "google-workspace", "security-consulting"]);
   assert.match(requestForm, /getServicesForAudience\(audience === "Bireysel" \? "individual" : "business"\)/);
   assert.match(requestForm, /onChange=\{handleAudienceChange\}/);
