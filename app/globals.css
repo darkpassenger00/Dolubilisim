@@ -320,3 +320,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #83a0ff;outline-offset:4p
 .reference-pause:checked~.reference-viewport .reference-copy{display:none}
 @media(max-width:760px){.reference-section{padding-top:24px;padding-bottom:26px}.reference-group{padding:18px 16px;gap:26px}.reference-group li{gap:26px}}
 @media(prefers-reduced-motion:reduce){.reference-pause,.reference-pause-label{display:none}.reference-track{animation:none!important;width:100%;min-width:0;will-change:auto}.reference-group{flex:1 1 auto;flex-wrap:wrap;gap:16px}.reference-copy{display:none}}
+
+
+/* Readable text and distinct package links, retaining the blue palette. */
+:root{--blue:#3456d6}
+.regional-web-note{max-width:850px;color:#43536b;font-size:14px;line-height:1.7;margin:22px 0 0}
+.regional-web-note a{color:#294bbf;text-decoration:underline;text-underline-offset:3px}
+.hero .eyebrow,.dark-eyebrow,.hero-proof,.hero-request-note,.solution-row div:nth-child(2) span,.card-foot,.floating-note small,.art-label,.hero-side-note,.trust-strip,.section-heading>p,.service-card p,.service-number,.service-shortcut-copy small,.support-links-hero .support-link-detail,.approach-copy>p,.approach-points p{color:#526075}
+.request-form .optional-label,.request-form .form-intro p,.request-form .message-counter{color:#526075}
+.request-form .form-privacy{color:#526075!important}
+.form-grid input::placeholder,.form-grid textarea::placeholder{color:#59667a;opacity:1}
+.web-package-badge,.web-package-featured .web-package-cta,.web-package-cta:hover,.button-primary{background:#3456d6;color:#fff}
