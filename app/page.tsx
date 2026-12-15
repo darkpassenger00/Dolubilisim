@@ -26,6 +26,8 @@ function SparkMark() {
 const guideSearchIndex = createGuideSearchIndex(seoGuides);
 const serviceDiscoveryIndex = createServiceDiscoveryIndex(services);
 
+const portfolioReferences = ["Hedeftakip.com.tr", "Znnnetwork.com", "misirturlari.com.tr"];
+
 export default function HomePage() {
   return (
     <main id="main-content">
@@ -126,6 +128,28 @@ export default function HomePage() {
           ))}
         </div>
         <p className="web-packages-note">Alan adı, hosting ve ücretli lisanslar dahil değildir. Ek özellikler ayrıca fiyatlandırılır. Google sıralaması garanti edilmez.</p>
+      </section>
+
+      <section className="reference-section section-shell" id="referanslar" aria-labelledby="reference-title">
+        <div className="reference-heading">
+          <div>
+            <div className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> PORTFÖY</div>
+            <h2 id="reference-title">Referanslarımız</h2>
+            <p>Web projelerimizden örnekler.</p>
+          </div>
+        </div>
+        <input className="reference-pause" type="checkbox" id="reference-pause" />
+        <label className="reference-pause-label" htmlFor="reference-pause">Kaydırmayı durdur</label>
+        <div className="reference-viewport">
+          <div className="reference-track">
+            <ul className="reference-group">
+              {portfolioReferences.map((name) => <li key={name}>{name}<span aria-hidden="true">✳</span></li>)}
+            </ul>
+            <ul className="reference-group reference-copy" aria-hidden="true">
+              {portfolioReferences.map((name) => <li key={name}>{name}<span>✳</span></li>)}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <div className="trust-strip" aria-label="Destek özellikleri">

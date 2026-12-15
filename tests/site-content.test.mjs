@@ -71,3 +71,15 @@ test("support promises remain consistent with the approved service brief", () =>
   assert.equal(supportPromise.availability, "24/7");
   assert.equal(supportPromise.requestFlow, "direct-email");
 });
+
+
+test("portfolio references use an accessible pausable ticker with reduced motion support", () => {
+  assert.match(homepage, /id="referanslar"/);
+  for (const domain of ["Hedeftakip.com.tr", "Znnnetwork.com", "misirturlari.com.tr"]) assert.ok(homepage.includes(domain));
+  assert.match(homepage, /type="checkbox" id="reference-pause"/);
+  assert.match(homepage, /htmlFor="reference-pause"/);
+  assert.match(homepage, /reference-copy" aria-hidden="true"/);
+  assert.match(styles, /@keyframes reference-scroll/);
+  assert.match(styles, /\.reference-pause:checked~\.reference-viewport \.reference-track\{animation:none/);
+  assert.match(styles, /@media\(prefers-reduced-motion:reduce\)\{\.reference-pause/);
+});
