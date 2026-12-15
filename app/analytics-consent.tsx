@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const ANALYTICS_ENABLED: boolean = false; // Activate only after legal review and verified transfer safeguards.
 const ID = "G-01C76HYEE0";
-const KEY = "dolu-analytics-consent-v1";
+const KEY = "dolu-analytics-consent-v2";
 const DISABLE = `ga-disable-${ID}`;
 type Choice = "accepted" | "rejected";
 type Gtag = (...args: unknown[]) => void;
@@ -57,7 +57,7 @@ export default function AnalyticsConsent() {
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const saved = choice(); setSelected(saved); setOpen(!saved); setReady(true);
+    const saved = ANALYTICS_ENABLED ? choice() : null; setSelected(saved); setOpen(ANALYTICS_ENABLED && !saved); setReady(true);
     const openPreferences = () => setOpen(true); window.addEventListener("dolu:cookie-preferences", openPreferences);
     if (saved === "accepted") start();
     else { win()[DISABLE] = true; clearCookies(); }
@@ -90,12 +90,20 @@ export default function AnalyticsConsent() {
     else { win()[DISABLE] = true; clearCookies(); if (wasActive) location.reload(); }
   }
   if (!ready) return null;
+  if (!ANALYTICS_ENABLED) return <aside className="dolu-cookie" aria-label="Çerez tercihleri">
+    {open ? <section className="dolu-cookie-panel" aria-labelledby="dolu-cookie-title">
+      <h2 id="dolu-cookie-title">Çerez tercihleri</h2>
+      <p>Google Analytics şu anda kapalıdır. Analitik çerezler için izin istenmez ve analitik veri gönderilmez.</p>
+      <p><a href="/cerez-politikasi/">Çerez Politikası</a> · <a href="/kvkk/">KVKK Aydınlatma Metni</a></p>
+      <button className="dolu-cookie-close" type="button" onClick={() => setOpen(false)}>Kapat</button>
+    </section> : null}
+  </aside>;
   return <aside className="dolu-cookie" aria-label="Çerez tercihleri">
     {open ? <section className="dolu-cookie-panel" aria-labelledby="dolu-cookie-title">
       <h2 id="dolu-cookie-title">Çerez tercihleri</h2>
       <p>İzninizle Google Analytics kullanarak ziyaretleri, paket seçimlerini ve başarılı talep gönderimlerini ölçeriz. Analitik çerezleri isteğe bağlıdır. Tercihinizi bu panelden istediğiniz zaman değiştirebilirsiniz.</p>
       <p>Reddetmeniz sitenin ve destek formunun çalışmasını etkilemez. Formda yazdığınız kişisel bilgiler analitik etkinliklerine eklenmez.</p>
-      <p><a href="/cerez-politikasi/">Çerez Politikası</a> · <a href="/kvkk/">KVKK Aydınlatma Metni</a></p>{!ANALYTICS_ENABLED && <p>Önizleme: Analitik veri aktarımı kapalıdır.</p>}
+      <p><a href="/cerez-politikasi/">Çerez Politikası</a> · <a href="/kvkk/">KVKK Aydınlatma Metni</a></p>
       <div className="dolu-cookie-actions"><button type="button" onClick={() => save("rejected")}>Reddet</button><button type="button" onClick={() => save("accepted")}>Kabul et</button></div>
       {error && <p role="alert">{error}</p>}
       {selected && <button className="dolu-cookie-close" type="button" onClick={() => setOpen(false)}>Kapat</button>}
