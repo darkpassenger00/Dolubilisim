@@ -28,11 +28,11 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title,
     description,
-    alternates: { canonical: `${siteUrl}/hizmetler/${service.id}` },
+    alternates: { canonical: `${siteUrl}/hizmetler/${service.id}/` },
     openGraph: {
       title,
       description,
-      url: `${siteUrl}/hizmetler/${service.id}`,
+      url: `${siteUrl}/hizmetler/${service.id}/`,
       siteName: "Dolu Bilişim",
       locale: "tr_TR",
       type: "article",
@@ -48,7 +48,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const breadcrumbData = breadcrumbStructuredData([
     { name: "Ana sayfa", url: siteUrl },
     { name: "Hizmetler", url: `${siteUrl}/#hizmetler` },
-    { name: service.title, url: `${siteUrl}/hizmetler/${service.id}` },
+    { name: service.title, url: `${siteUrl}/hizmetler/${service.id}/` },
   ]);
 
   return (
@@ -137,6 +137,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </div>
         </section>
       )}
+      {["web-design", "email-setup", "microsoft-365"].includes(service.id) && <section className="service-playbook"><div className="service-playbook-card"><h2>Karar vermeden önce okuyun</h2><p><a className="text-link" href={service.id === "web-design" ? "/rehber/web-sitesi-yaptirma-fiyatlari/" : "/rehber/kurumsal-e-posta-kurulumu/"}>{service.id === "web-design" ? "Web sitesi yaptırma fiyatları ve maliyet rehberi" : "Kurumsal e-posta kurulumu ve güvenlik rehberi"} <span aria-hidden="true">→</span></a></p></div></section>}
       {relatedServices.length > 0 && (
         <section className="related-services" aria-labelledby="related-services-title">
           <div className="related-services-inner">
@@ -144,7 +145,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <h2 id="related-services-title">İlgili <span>çözümler.</span></h2>
             <div className="related-service-grid">
               {relatedServices.map((relatedService) => (
-                <a className="related-service-card" href={`/hizmetler/${relatedService.id}`} key={relatedService.id}>
+                <a className="related-service-card" href={`/hizmetler/${relatedService.id}/`} key={relatedService.id}>
                   <span>{relatedService.title}</span>
                   <small>{relatedService.detail}</small>
                   <span className="related-service-arrow" aria-hidden="true">↗</span>
