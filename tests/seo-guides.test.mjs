@@ -71,7 +71,7 @@ test("guide detail pages show the publication date as semantic time", () => {
 test("the guide is linked from the homepage and included in the sitemap", () => {
   assert.match(home, /id="rehberler"/);
   assert.match(home, /<GuideSearch guides=\{guideSearchIndex\}\s*\/>/);
-  assert.match(sitemap, /seoGuides\.map\(\(guide\) => \(\{[\s\S]*?url: `\$\{siteUrl\}\/rehber\/\$\{guide\.slug\}`/);
+  assert.match(sitemap, /seoGuides\.map\(\(guide\) => \(\{[\s\S]*?url: `\$\{siteUrl\}\/rehber\/\$\{guide\.slug\}\/`/);
 });
 
 
@@ -137,4 +137,15 @@ test("location sharing guide prioritizes consent, child controls and official pl
   assert.match(content, /ebeveyn/);
   assert.match(content, /paylaşımı durdur/);
   assert.match(route, /guide\.sections\.map/);
+});
+
+
+test("buying guides are discoverable and canonical paths match the static export", () => {
+  for (const slug of ["web-sitesi-yaptirma-fiyatlari", "kurumsal-e-posta-kurulumu"]) {
+    const guide = seoGuides.find((g) => g.slug === slug);
+    assert.ok(guide && guide.sections.length >= 4);
+    assert.ok(route.includes(slug));
+  }
+  assert.ok(sitemap.includes('${siteUrl}/rehber/${guide.slug}/'));
+  assert.ok(route.includes('canonical: `${siteUrl}/rehber/${guide.slug}/`'));
 });
