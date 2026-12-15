@@ -36,11 +36,11 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
   return {
     title: `${guide.title} | Dolu Bilişim`,
     description: guide.description,
-    alternates: { canonical: `${siteUrl}/rehber/${guide.slug}` },
+    alternates: { canonical: `${siteUrl}/rehber/${guide.slug}/` },
     openGraph: {
       title: `${guide.title} | Dolu Bilişim`,
       description: guide.description,
-      url: `${siteUrl}/rehber/${guide.slug}`,
+      url: `${siteUrl}/rehber/${guide.slug}/`,
       siteName: "Dolu Bilişim",
       locale: "tr_TR",
       type: "article",
@@ -60,14 +60,14 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const breadcrumbData = breadcrumbStructuredData([
     { name: "Ana sayfa", url: siteUrl },
     { name: "Rehberler", url: `${siteUrl}/#rehberler` },
-    { name: guide.title, url: `${siteUrl}/rehber/${guide.slug}` },
+    { name: guide.title, url: `${siteUrl}/rehber/${guide.slug}/` },
   ]);
   const articleData = articleStructuredData({
     title: guide.title,
     description: guide.description,
     publishedAt: guide.publishedAt,
     updatedAt: guide.updatedAt,
-    url: `${siteUrl}/rehber/${guide.slug}`,
+    url: `${siteUrl}/rehber/${guide.slug}/`,
   });
 
   return (
@@ -140,7 +140,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             <h2 id="related-guides-title">İlgili rehberler</h2>
             <div className="related-guide-grid">
               {relatedGuides.map((relatedGuide) => (
-                <a className="related-guide-card" href={`/rehber/${relatedGuide.slug}`} key={relatedGuide.slug}>
+                <a className="related-guide-card" href={`/rehber/${relatedGuide.slug}/`} key={relatedGuide.slug}>
                   <span>{relatedGuide.category} · {relatedGuide.readingTime} dk</span>
                   <strong>{relatedGuide.title}</strong>
                   <span className="related-guide-card-link">Rehberi oku <span aria-hidden="true">↗</span></span>
@@ -149,6 +149,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </div>
           </section>
         )}
+        {guide.slug === "web-sitesi-yaptirma-fiyatlari" && <p><a className="button button-secondary" href="/#paketler">Web tasarım paketlerini karşılaştırın</a></p>}
+        {guide.slug === "kurumsal-e-posta-kurulumu" && <p><a className="button button-secondary" href="/hizmetler/email-setup/">E-posta kurulum hizmetimizi inceleyin</a></p>}
         <aside className="guide-article-cta">
           <strong>Yardım mı gerekiyor?</strong>
           <p>İhtiyacınızı formda anlatın; talebiniz doğrudan destek ekibimize iletilir.</p>
