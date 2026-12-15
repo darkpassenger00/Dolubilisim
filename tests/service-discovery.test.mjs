@@ -19,7 +19,7 @@ test("audience filter includes shared services and retains the full catalog opti
   assert.equal(filterServicesForAudience(index, "all").length, services.length);
   assert.deepEqual(
     filterServicesForAudience(index, "individual").map(({ id }) => id),
-    ["computer-support", "email-setup", "family-safety", "backup-recovery", "security-consulting"],
+    ["computer-support", "email-setup", "family-safety", "backup-recovery", "web-design", "security-consulting"],
   );
   assert.deepEqual(
     filterServicesForAudience(index, "business").map(({ id }) => id),
