@@ -8,17 +8,17 @@ const siteUrl = "https://dolubilisim.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: siteUrl,
+      url: `${siteUrl}/`,
       changeFrequency: "monthly",
       priority: 1,
     },
     ...services.map((service) => ({
-      url: `${siteUrl}/hizmetler/${service.id}`,
+      url: `${siteUrl}/hizmetler/${service.id}/`,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     ...seoGuides.map((guide) => ({
-      url: `${siteUrl}/rehber/${guide.slug}`,
+      url: `${siteUrl}/rehber/${guide.slug}/`,
       lastModified: new Date(guide.updatedAt),
       changeFrequency: "monthly" as const,
       priority: 0.6,
