@@ -23,13 +23,15 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const service = findService(slug);
   if (!service) return { title: "Hizmet bulunamadı | Dolu Bilişim" };
 
+  const title = service.id === "web-design" ? "Gebze ve Çayırova Web Sitesi Tasarımı | Dolu Bilişim" : `${service.title} | Dolu Bilişim`;
+  const description = service.id === "web-design" ? "Gebze, Çayırova, Darıca ve Kocaeli için bireysel ve kurumsal web sitesi tasarımı. 4.999 TL’den başlayan paketler, mobil uyum ve temel SEO." : service.detail;
   return {
-    title: `${service.title} | Dolu Bilişim`,
-    description: service.detail,
+    title,
+    description,
     alternates: { canonical: `${siteUrl}/hizmetler/${service.id}` },
     openGraph: {
-      title: `${service.title} | Dolu Bilişim`,
-      description: service.detail,
+      title,
+      description,
       url: `${siteUrl}/hizmetler/${service.id}`,
       siteName: "Dolu Bilişim",
       locale: "tr_TR",
@@ -114,6 +116,27 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </section>
         </div>
       </section>
+      {service.id === "web-design" && (
+        <section className="service-playbook" aria-labelledby="web-design-buying-title">
+          <div className="service-playbook-grid">
+            <section className="service-playbook-card">
+              <h2 id="web-design-buying-title">Web sitesi yaptırmadan önce <span>bilmeniz gerekenler.</span></h2>
+              <h3>Web sitesi fiyatları neye göre değişir?</h3>
+              <p>Sayfa sayısı, içerik hazırlığı, ürün kataloğu, özel form ve entegrasyon ihtiyaçları maliyeti belirler. Dolu Bilişim web tasarım paketleri 4.999 TL’den başlar; alan adı, hosting ve ücretli lisanslar dahil değildir.</p>
+              <h3>Hangi paket bana uygun?</h3>
+              <p>Tek sayfalık bir tanıtım sitesi veya kişisel portföy için başlangıç paketi, birden çok hizmeti anlatan işletmeler için orta paket değerlendirilebilir. Blog ve kapsamlı içerik yapısı gereken projelerde profesyonel paket uygun olabilir. E-ticaret ve özel yazılım ihtiyaçları ayrıca değerlendirilir.</p>
+              <a className="text-link" href="/#paketler">Web tasarım paketlerini ve kapsamlarını karşılaştırın <span aria-hidden="true">→</span></a>
+            </section>
+            <section className="service-playbook-card">
+              <h2>Gebze, Çayırova ve <span>çevresine uzaktan hizmet.</span></h2>
+              <p>Gebze, Çayırova, Darıca ve Kocaeli’deki işletmeler ve bireysel müşterilerle proje kapsamını çevrim içi görüşerek belirleyebiliriz. Hizmet için fiziksel bir ofise gelmeniz gerekmez.</p>
+              <h3>Yayına alınmadan önce neler kontrol edilir?</h3>
+              <p>Mobil görünüm, iletişim bağlantıları, sayfa başlıkları, temel erişilebilirlik ve tarama ayarları incelenir. Search Console ve site haritası kurulumu seçilen paketin kapsamına göre yapılır. Google sıralaması garanti edilmez.</p>
+              <a className="text-link" href="/?hizmet=web-design#iletisim">Web sitesi ihtiyacınızı anlatın <span aria-hidden="true">→</span></a>
+            </section>
+          </div>
+        </section>
+      )}
       {relatedServices.length > 0 && (
         <section className="related-services" aria-labelledby="related-services-title">
           <div className="related-services-inner">
