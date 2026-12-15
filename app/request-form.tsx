@@ -115,7 +115,7 @@ export default function RequestForm() {
     <form className="request-form" onSubmit={handleSubmit} onChange={() => { if (!submitting.current) setStatus(""); }}>
       <div className="form-intro"><span className="form-step">TALEP FORMU / 01</span><p>İhtiyacınızı kısaca anlatın. Talebiniz ve iletişim bilgileriniz destek ekibimize e-posta ile iletilir.</p></div>
       <noscript><p className="form-privacy">Talep göndermek için tarayıcınızda JavaScript’i etkinleştirin veya destek@dolubilisim.com adresine yazın.</p></noscript>
-      <p className="form-privacy dolu-form-legal">Bilgilerinizi girmeden önce <a href="/kvkk/">KVKK Aydınlatma Metni</a> ve <a href="/gizlilik/">Gizlilik Politikası</a> taslaklarını inceleyebilirsiniz.</p>
+      <p className="form-privacy dolu-form-legal">Bilgilerinizi girmeden önce <a href="/kvkk/">KVKK Aydınlatma Metni</a> ve <a href="/gizlilik/">Gizlilik Politikası</a> inceleyebilirsiniz.</p>
       <fieldset className="form-grid" disabled={!isReady || isSubmitting} aria-label="Destek talebi bilgileri" style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
           <label>Web sitesi<input name="website" tabIndex={-1} autoComplete="off" maxLength={300} /></label>
