@@ -83,3 +83,12 @@ test("portfolio references use an accessible pausable ticker with reduced motion
   assert.match(styles, /\.reference-pause:checked~\.reference-viewport \.reference-track\{animation:none/);
   assert.match(styles, /@media\(prefers-reduced-motion:reduce\)\{\.reference-pause/);
 });
+
+
+test("homepage has regional search metadata, a canonical URL, and unique package link names", () => {
+  assert.match(homepage, /Gebze ve Çayırova Web Tasarım/);
+  assert.match(homepage, /canonical: "https:\/\/dolubilisim\.com\/"/);
+  assert.match(homepage, /href="\/hizmetler\/web-design\/">Web tasarım hizmetimizin kapsamını inceleyin/);
+  assert.ok(homepage.includes('aria-label={`${plan.title} paketi için teklif al`}'));
+  assert.match(styles, /\.regional-web-note\{/);
+});

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { audienceMix, services, supportPromise } from "../lib/site-content.mjs";
 import { seoGuides } from "../lib/seo-guides.mjs";
 import { createGuideSearchIndex } from "../lib/search-guides.mjs";
@@ -27,6 +28,14 @@ const guideSearchIndex = createGuideSearchIndex(seoGuides);
 const serviceDiscoveryIndex = createServiceDiscoveryIndex(services);
 
 const portfolioReferences = ["Hedeftakip.com.tr", "Znnnetwork.com", "misirturlari.com.tr"];
+
+export const metadata: Metadata = {
+  title: "Gebze ve Çayırova Web Tasarım | Dolu Bilişim",
+  description: "Gebze, Çayırova, Darıca ve Kocaeli için web tasarım, teknik SEO, kurumsal e-posta ve uzaktan bilişim desteği. Web sitesi paketleri 4.999 TL’den başlar.",
+  alternates: { canonical: "https://dolubilisim.com/" },
+  openGraph: { title: "Gebze ve Çayırova Web Tasarım | Dolu Bilişim", description: "Web tasarım, kurumsal e-posta ve uzaktan bilişim desteği. Web sitesi paketlerini keşfedin.", url: "https://dolubilisim.com/", siteName: "Dolu Bilişim", locale: "tr_TR", type: "website" },
+  twitter: { card: "summary", title: "Gebze ve Çayırova Web Tasarım | Dolu Bilişim", description: "Web tasarım, kurumsal e-posta ve uzaktan bilişim desteği." },
+};
 
 export default function HomePage() {
   return (
@@ -123,10 +132,11 @@ export default function HomePage() {
               <h3>{plan.title}</h3><p className="web-package-desc">{plan.desc}</p>
               <div className="web-package-price"><strong>₺{plan.price}</strong><span>tek seferlik</span></div>
               <ul>{plan.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              <a className="web-package-cta" href={`/?hizmet=web-design&paket=${plan.id}#iletisim`}>Teklif al <span aria-hidden="true">→</span></a>
+              <a className="web-package-cta" href={`/?hizmet=web-design&paket=${plan.id}#iletisim`} aria-label={`${plan.title} paketi için teklif al`}>{plan.title} paketi için teklif al <span aria-hidden="true">→</span></a>
             </article>
           ))}
         </div>
+        <p className="regional-web-note">Gebze, Çayırova, Darıca ve Kocaeli çevresindeki işletmeler ve bireysel müşteriler için uzaktan web sitesi tasarımı sunuyoruz. Kurumsal tanıtım sitesi, kişisel portföy veya yeni bir iş fikri için mobil uyumlu sayfalar ve temel SEO çalışmaları planlayabiliriz. <a href="/hizmetler/web-design/">Web tasarım hizmetimizin kapsamını inceleyin.</a></p>
         <p className="web-packages-note">Alan adı, hosting ve ücretli lisanslar dahil değildir. Ek özellikler ayrıca fiyatlandırılır. Google sıralaması garanti edilmez.</p>
       </section>
 
