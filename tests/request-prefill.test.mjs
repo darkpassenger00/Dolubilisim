@@ -12,6 +12,7 @@ test("service request prefill chooses a compatible audience and exact service", 
   assert.deepEqual(getServiceRequestPrefill("microsoft-365", services), { audience: "Kurumsal", service: "Microsoft 365 ve SharePoint" });
   assert.deepEqual(getServiceRequestPrefill("computer-support", services), { audience: "Bireysel", service: "Bilgisayar desteği" });
   assert.deepEqual(getServiceRequestPrefill("email-setup", services), { audience: "Bireysel", service: "E-posta kurulumu ve taşıma" });
+  assert.deepEqual(getServiceRequestPrefill("web-design", services), { audience: "Bireysel", service: "Web sitesi ve dijital görünürlük" });
   assert.equal(getServiceRequestPrefill("not-a-service", services), null);
   assert.equal(getServiceRequestPrefill("", services), null);
 });
