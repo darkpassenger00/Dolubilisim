@@ -12,7 +12,7 @@ const searchComponent = await readFile(new URL("../app/guide-search.tsx", import
 test("sitemap exposes the Turkish homepage on the planned canonical domain", () => {
   assert.match(sitemap, /MetadataRoute\.Sitemap/);
   assert.match(sitemap, /https:\/\/dolubilisim\.com/);
-  assert.match(sitemap, /url:\s*siteUrl/);
+  assert.ok(sitemap.includes('url: `${siteUrl}/`'));
 });
 
 test("robots allows public search crawling and links the sitemap", () => {
@@ -36,7 +36,7 @@ test("all SEO guides carry valid update dates for the sitemap", () => {
 });
 
 test("guide search finds titles, categories and article text case-insensitively", () => {
-  assert.deepEqual(filterSeoGuides(seoGuides, "MICROSOFT 365").map(({ slug }) => slug), ["site-ici-site-disi-seo", "microsoft-365-kurulum-kontrol-listesi"]);
+  assert.deepEqual(filterSeoGuides(seoGuides, "MICROSOFT 365").map(({ slug }) => slug), ["site-ici-site-disi-seo", "microsoft-365-kurulum-kontrol-listesi", "kurumsal-e-posta-kurulumu"]);
   assert.deepEqual(filterSeoGuides(seoGuides, "ÇOCUK").map(({ slug }) => slug), ["guvenli-konum-paylasimi-ve-ebeveyn-kontrolleri"]);
   assert.equal(filterSeoGuides(seoGuides, "   ").length, seoGuides.length);
   assert.deepEqual(filterSeoGuides(seoGuides, "eşleşmeyen ifade"), []);
@@ -44,7 +44,7 @@ test("guide search finds titles, categories and article text case-insensitively"
 
 test("guide category filters combine with the text query", () => {
   assert.deepEqual(filterSeoGuides(seoGuides, "", "SEO rehberi").map(({ slug }) => slug), ["site-ici-site-disi-seo"]);
-  assert.deepEqual(filterSeoGuides(seoGuides, "365", "Kurumsal rehber").map(({ slug }) => slug), ["microsoft-365-kurulum-kontrol-listesi"]);
+  assert.deepEqual(filterSeoGuides(seoGuides, "365", "Kurumsal rehber").map(({ slug }) => slug), ["microsoft-365-kurulum-kontrol-listesi", "kurumsal-e-posta-kurulumu"]);
   assert.deepEqual(filterSeoGuides(seoGuides, "bilgisayar", "SEO rehberi"), []);
 });
 
