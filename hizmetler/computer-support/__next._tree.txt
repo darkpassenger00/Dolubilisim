@@ -2,4 +2,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"computer-support","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"hizmetler","h":96,"c":"$Q2"}]]
-0:{"b":"ET5ZPE9LSegHUmYin9t-B","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"H6dbep4Qx_rEffQjBPrmh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
