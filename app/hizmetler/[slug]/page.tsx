@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getRelatedServices, services } from "../../../lib/site-content.mjs";
-import { breadcrumbStructuredData, serializeJsonLd } from "../../../lib/structured-data.mjs";
+import { breadcrumbStructuredData, serviceStructuredData, serializeJsonLd } from "../../../lib/structured-data.mjs";
+import { getRegionalService, regionalCoverage } from "../../../lib/regional-seo.mjs";
 import SupportLinks from "../../support-links";
 
 const siteUrl = "https://dolubilisim.com";
@@ -23,8 +24,9 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const service = findService(slug);
   if (!service) return { title: "Hizmet bulunamadı | Dolu Bilişim" };
 
-  const title = service.id === "web-design" ? "Gebze ve Çayırova Web Sitesi Tasarımı | Dolu Bilişim" : `${service.title} | Dolu Bilişim`;
-  const description = service.id === "web-design" ? "Gebze, Çayırova, Darıca ve Kocaeli için bireysel ve kurumsal web sitesi tasarımı. 4.999 TL’den başlayan paketler, mobil uyum ve temel SEO." : service.detail;
+  const regional = getRegionalService(service.id);
+  const title = regional?.title ?? `${service.title} | Dolu Bilişim`;
+  const description = regional?.description ?? service.detail;
   return {
     title,
     description,
@@ -45,6 +47,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const service = findService(slug);
   if (!service) notFound();
   const relatedServices = getRelatedServices(service.id);
+  const regional = getRegionalService(service.id);
   const breadcrumbData = breadcrumbStructuredData([
     { name: "Ana sayfa", url: siteUrl },
     { name: "Hizmetler", url: `${siteUrl}/#hizmetler` },
@@ -54,6 +57,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   return (
     <main id="main-content" className="service-detail-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }} />
+      {regional && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceStructuredData(service, regional)) }} />}
       <header className="site-header">
         <a className="brand" href="/" aria-label="Dolu Bilişim ana sayfa">
           <span className="brand-mark" aria-hidden="true">✳</span>
@@ -129,11 +133,21 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </section>
             <section className="service-playbook-card">
               <h2>Gebze, Çayırova ve <span>çevresine uzaktan hizmet.</span></h2>
-              <p>Gebze, Çayırova, Darıca ve Kocaeli’deki işletmeler ve bireysel müşterilerle proje kapsamını çevrim içi görüşerek belirleyebiliriz. Hizmet için fiziksel bir ofise gelmeniz gerekmez.</p>
+              <p>{regionalCoverage} Proje kapsamını çevrim içi görüşerek belirleyebiliriz.</p>
               <h3>Yayına alınmadan önce neler kontrol edilir?</h3>
               <p>Mobil görünüm, iletişim bağlantıları, sayfa başlıkları, temel erişilebilirlik ve tarama ayarları incelenir. Search Console ve site haritası kurulumu seçilen paketin kapsamına göre yapılır. Google sıralaması garanti edilmez.</p>
               <a className="text-link" href="/?hizmet=web-design#iletisim">Web sitesi ihtiyacınızı anlatın <span aria-hidden="true">→</span></a>
             </section>
+          </div>
+        </section>
+      )}
+      {regional && "body" in regional && (
+        <section className="service-playbook" aria-labelledby="regional-support-title">
+          <div className="service-playbook-card regional-service-detail">
+            <h2 id="regional-support-title">{regional.heading}</h2>
+            <p>{regionalCoverage}</p>
+            <p>{regional.body}</p>
+            <a className="text-link" href={`/?hizmet=${service.id}#iletisim`}>İhtiyacınızı anlatın <span aria-hidden="true">→</span></a>
           </div>
         </section>
       )}
