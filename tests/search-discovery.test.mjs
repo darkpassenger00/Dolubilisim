@@ -68,3 +68,8 @@ test("homepage guide search announces results and provides an empty state", () =
   assert.match(searchComponent, /aria-label="Rehber kategorileri"/);
   assert.match(searchComponent, /Bu aramayla eşleşen rehber bulunamadı/);
 });
+
+test("homepage guide links use the same trailing-slash URLs as the sitemap", () => {
+  assert.ok(searchComponent.includes('href={`/rehber/${guide.slug}/`}'));
+  assert.ok(sitemap.includes('url: `${siteUrl}/rehber/${guide.slug}/`'));
+});
