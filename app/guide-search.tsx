@@ -50,7 +50,7 @@ export default function GuideSearch({ guides }: { guides: readonly Guide[] }) {
       {results.length > 0 ? (
         <div className="guide-card-grid">
           {results.map((guide) => (
-            <a className="guide-card" href={`/rehber/${guide.slug}`} key={guide.slug}>
+            <a className="guide-card" href={`/rehber/${guide.slug}/`} key={guide.slug}>
               <div className="guide-card-meta"><span>{guide.category}</span><span>{guide.readingTime} dk</span></div>
               <h3>{guide.title}</h3>
               <p>{guide.description}</p>
