@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getRelatedServices, services } from "../../../lib/site-content.mjs";
 import { breadcrumbStructuredData, serviceStructuredData, serializeJsonLd } from "../../../lib/structured-data.mjs";
 import { getRegionalService, regionalCoverage } from "../../../lib/regional-seo.mjs";
+import { getServiceDecisionContent } from "../../../lib/service-decision-content.mjs";
+import { seoGuides } from "../../../lib/seo-guides.mjs";
 import SupportLinks from "../../support-links";
 
 const siteUrl = "https://dolubilisim.com";
@@ -48,6 +50,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
   if (!service) notFound();
   const relatedServices = getRelatedServices(service.id);
   const regional = getRegionalService(service.id);
+  const decision = getServiceDecisionContent(service.id);
+  const decisionGuides = decision?.guideSlugs.map((slug) => seoGuides.find((guide) => guide.slug === slug)).filter((guide): guide is NonNullable<typeof guide> => guide !== undefined) ?? [];
   const breadcrumbData = breadcrumbStructuredData([
     { name: "Ana sayfa", url: siteUrl },
     { name: "Hizmetler", url: `${siteUrl}/#hizmetler` },
@@ -151,7 +155,34 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </div>
         </section>
       )}
-      {["web-design", "email-setup", "microsoft-365"].includes(service.id) && <section className="service-playbook"><div className="service-playbook-card"><h2>Karar vermeden önce okuyun</h2><p><a className="text-link" href={service.id === "web-design" ? "/rehber/web-sitesi-yaptirma-fiyatlari/" : "/rehber/kurumsal-e-posta-kurulumu/"}>{service.id === "web-design" ? "Web sitesi yaptırma fiyatları ve maliyet rehberi" : "Kurumsal e-posta kurulumu ve güvenlik rehberi"} <span aria-hidden="true">→</span></a></p></div></section>}
+      {decision && (
+        <section className="faq-section section-shell" aria-labelledby="service-questions-title">
+          <div className="section-heading"><h2 id="service-questions-title">Sık sorulan <span>sorular.</span></h2></div>
+          <div className="faq-list">
+            {decision.questions.map(({ question, answer }) => (
+              <details className="faq-item" key={question}>
+                <summary><span>{question}</span><span className="faq-toggle" aria-hidden="true">+</span></summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+      {decisionGuides.length > 0 && (
+        <section className="related-services" aria-labelledby="decision-guides-title">
+          <div className="related-services-inner">
+            <h2 id="decision-guides-title">Karar vermeden önce <span>okuyun.</span></h2>
+            <div className="related-service-grid">
+              {decisionGuides.map((guide) => (
+                <a className="related-service-card" key={guide.slug} href={`/rehber/${guide.slug}/`}>
+                  <span>{guide.title}</span><small>{guide.description}</small>
+                  <span className="related-service-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {relatedServices.length > 0 && (
         <section className="related-services" aria-labelledby="related-services-title">
           <div className="related-services-inner">

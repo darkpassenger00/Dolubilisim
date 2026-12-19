@@ -338,3 +338,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #83a0ff;outline-offset:4p
 #hizmet-bolgeleri .related-service-card:focus-visible{outline:3px solid #4169f5;outline-offset:3px}
 .regional-service-detail{max-width:1080px;margin:0 auto}
 .regional-service-detail p{color:#43536b;line-height:1.7;font-size:15px}
+
+/* Compact service-specific FAQs: no decorative numbered column. */
+.service-detail-page [aria-labelledby="service-questions-title"] .faq-item summary{grid-template-columns:minmax(0,1fr) 24px}
+.service-detail-page [aria-labelledby="service-questions-title"] .faq-item>p{margin-left:4px;color:#526075;font-size:14px}
+.service-detail-page [aria-labelledby="decision-guides-title"] .related-service-card small{color:#526075;font-size:13px}
+.service-detail-page [aria-labelledby="decision-guides-title"] .related-service-card:focus-visible{outline:3px solid #4169f5;outline-offset:3px}

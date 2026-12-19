@@ -150,6 +150,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </section>
         )}
         {guide.slug === "web-sitesi-yaptirma-fiyatlari" && <p><a className="button button-secondary" href="/#paketler">Web tasarım paketlerini karşılaştırın</a></p>}
+        {guide.slug === "web-sitesi-yenileme-kontrol-listesi" && <p><a className="button button-secondary" href="/hizmetler/web-design/">Web sitesi tasarım hizmetimizi inceleyin</a></p>}
+        {guide.slug === "uzaktan-bilgi-islem-destegi" && <p><a className="button button-secondary" href="/hizmetler/computer-support/">Uzaktan bilgisayar desteğini inceleyin</a></p>}
         {guide.slug === "kurumsal-e-posta-kurulumu" && <p><a className="button button-secondary" href="/hizmetler/email-setup/">E-posta kurulum hizmetimizi inceleyin</a></p>}
         <aside className="guide-article-cta">
           <strong>Yardım mı gerekiyor?</strong>
