@@ -331,3 +331,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #83a0ff;outline-offset:4p
 .request-form .form-privacy{color:#526075!important}
 .form-grid input::placeholder,.form-grid textarea::placeholder{color:#59667a;opacity:1}
 .web-package-badge,.web-package-featured .web-package-cta,.web-package-cta:hover,.button-primary{background:#3456d6;color:#fff}
+
+/* Regional service coverage */
+.regional-coverage-copy{max-width:850px;margin:0 0 24px;color:#43536b;font-size:15px;line-height:1.7}
+#hizmet-bolgeleri .related-service-card small{color:#526075;font-size:13px}
+#hizmet-bolgeleri .related-service-card:focus-visible{outline:3px solid #4169f5;outline-offset:3px}
+.regional-service-detail{max-width:1080px;margin:0 auto}
+.regional-service-detail p{color:#43536b;line-height:1.7;font-size:15px}
