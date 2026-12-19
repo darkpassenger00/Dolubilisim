@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/4111o91iz0b9c.css","style"]
+:HL["/_next/static/chunks/38-hv82rkbjo9.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"site-ici-site-disi-seo","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"rehber","h":96,"c":"$Q2"}]]
-0:{"b":"dES8YLaEHbOHWRV2L5NEn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"UNzuVTQpfv7FQ87wotLdq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
