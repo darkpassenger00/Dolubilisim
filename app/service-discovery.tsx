@@ -63,7 +63,7 @@ export default function ServiceDiscovery({ services }: { services: readonly Serv
       </div>
       <div className="service-grid">
         {results.map((service, index) => (
-          <a className="service-card" href={`/hizmetler/${service.id}`} key={service.id}>
+          <a className="service-card" href={`/hizmetler/${service.id}/`} key={service.id}>
             <div className="service-card-top"><span className="service-number">{String(index + 1).padStart(2, "0")}</span><span className="service-audience">{audienceLabel(service.audience)}</span><span className="service-arrow"><span aria-hidden="true" className="arrow">↗</span></span></div>
             <span className="service-category-tag">{service.category}</span>
             <h3>{service.title}</h3>
