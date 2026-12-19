@@ -10,6 +10,7 @@ import MobileNav from "./mobile-nav";
 import GuideSearch from "./guide-search";
 import ServiceDiscovery from "./service-discovery";
 import { homepageStructuredData, serializeJsonLd } from "../lib/structured-data.mjs";
+import { regionalCoverage, regionalServices } from "../lib/regional-seo.mjs";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>;
@@ -31,7 +32,7 @@ const portfolioReferences = ["Hedeftakip.com.tr", "Znnnetwork.com", "misirturlar
 
 export const metadata: Metadata = {
   title: "Gebze ve Çayırova Web Tasarım | Dolu Bilişim",
-  description: "Gebze, Çayırova, Darıca ve Kocaeli için web tasarım, teknik SEO, kurumsal e-posta ve uzaktan bilişim desteği. Web sitesi paketleri 4.999 TL’den başlar.",
+  description: "Gebze, Çayırova, Darıca, Kocaeli ve Tuzla için web tasarım, teknik SEO, kurumsal e-posta ve uzaktan bilişim desteği. Web sitesi paketleri 4.999 TL’den başlar.",
   alternates: { canonical: "https://dolubilisim.com/" },
   openGraph: { title: "Gebze ve Çayırova Web Tasarım | Dolu Bilişim", description: "Web tasarım, kurumsal e-posta ve uzaktan bilişim desteği. Web sitesi paketlerini keşfedin.", url: "https://dolubilisim.com/", siteName: "Dolu Bilişim", locale: "tr_TR", type: "website" },
   twitter: { card: "summary", title: "Gebze ve Çayırova Web Tasarım | Dolu Bilişim", description: "Web tasarım, kurumsal e-posta ve uzaktan bilişim desteği." },
@@ -136,7 +137,7 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-        <p className="regional-web-note">Gebze, Çayırova, Darıca ve Kocaeli çevresindeki işletmeler ve bireysel müşteriler için uzaktan web sitesi tasarımı sunuyoruz. Kurumsal tanıtım sitesi, kişisel portföy veya yeni bir iş fikri için mobil uyumlu sayfalar ve temel SEO çalışmaları planlayabiliriz. <a href="/hizmetler/web-design/">Web tasarım hizmetimizin kapsamını inceleyin.</a></p>
+        <p className="regional-web-note">Gebze, Çayırova, Darıca, Kocaeli ve Tuzla çevresindeki işletmeler ve bireysel müşteriler için uzaktan web sitesi tasarımı sunuyoruz. Kurumsal tanıtım sitesi, kişisel portföy veya yeni bir iş fikri için mobil uyumlu sayfalar ve temel SEO çalışmaları planlayabiliriz. <a href="/hizmetler/web-design/">Web tasarım hizmetimizin kapsamını inceleyin.</a></p>
         <p className="web-packages-note">Alan adı, hosting ve ücretli lisanslar dahil değildir. Ek özellikler ayrıca fiyatlandırılır. Google sıralaması garanti edilmez.</p>
       </section>
 
@@ -219,6 +220,22 @@ export default function HomePage() {
             <a className="text-link" href="#iletisim">Tüm hizmetleri keşfet <Arrow /></a>
           </div>
           <ServiceDiscovery services={serviceDiscoveryIndex} />
+        </div>
+      </section>
+
+      <section className="related-services" id="hizmet-bolgeleri" aria-labelledby="regional-services-title">
+        <div className="related-services-inner">
+          <h2 id="regional-services-title">Hizmet <span>bölgelerimiz.</span></h2>
+          <p className="regional-coverage-copy">{regionalCoverage}</p>
+          <div className="related-service-grid">
+            {regionalServices.map((service) => (
+              <a className="related-service-card" href={`/hizmetler/${service.id}/`} key={service.id}>
+                <span>{service.label}</span>
+                <small>{service.summary}</small>
+                <span className="related-service-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
