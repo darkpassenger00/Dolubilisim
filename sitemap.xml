@@ -92,4 +92,16 @@
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
 </url>
+<url>
+<loc>https://dolubilisim.com/rehber/web-sitesi-yenileme-kontrol-listesi/</loc>
+<lastmod>2026-12-20T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
+<loc>https://dolubilisim.com/rehber/uzaktan-bilgi-islem-destegi/</loc>
+<lastmod>2026-12-20T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
 </urlset>
