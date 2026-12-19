@@ -25,7 +25,7 @@ test("service details expose a semantic breadcrumb back to the catalogue", () =>
 test("every catalogue service is linked from the homepage and included in the sitemap", () => {
   assert.match(home, /<ServiceDiscovery services=\{serviceDiscoveryIndex\}\s*\/>/);
   assert.match(serviceDiscovery, /results\.map\(/);
-  assert.match(serviceDiscovery, /href=\{`\/hizmetler\/\$\{service\.id\}`\}/);
+  assert.match(serviceDiscovery, /href=\{`\/hizmetler\/\$\{service\.id\}\/`\}/);
   assert.match(sitemap, /services\.map\(\(service\) => \(\{[\s\S]*?url: `\$\{siteUrl\}\/hizmetler\/\$\{service\.id\}\/`/);
   assert.ok(services.length >= 7);
 });
