@@ -8,10 +8,11 @@ import { homepageStructuredData, serviceStructuredData } from "../lib/structured
 const home = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
 const route = await readFile(new URL("../app/hizmetler/[slug]/page.tsx", import.meta.url), "utf8");
 
-test("regional service coverage is public, remote-only and consistent with Organization data", () => {
+test("regional service coverage is public, remote and customer-site by appointment, consistent with Organization data", () => {
   assert.deepEqual(serviceAreas.map(({ name }) => name), ["Gebze", "Çayırova", "Darıca", "Kocaeli", "Tuzla"]);
   for (const { name } of serviceAreas) assert.ok(regionalCoverage.includes(name));
   assert.match(regionalCoverage, /uzaktan destek/);
+  assert.match(regionalCoverage, /önceden randevu alarak müşterinin belirlediği uygun adreste/);
   assert.match(regionalCoverage, /ofise gelmeniz gerekmez/);
   assert.deepEqual(homepageStructuredData[0].areaServed, serviceAreas);
   assert.equal("address" in homepageStructuredData[0], false);
