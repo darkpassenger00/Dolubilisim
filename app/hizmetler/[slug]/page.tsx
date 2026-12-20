@@ -1,3 +1,4 @@
+import { PhoneLink } from "../../phone-contact";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getRelatedServices, services } from "../../../lib/site-content.mjs";
@@ -67,7 +68,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <span className="brand-mark" aria-hidden="true">✳</span>
           <span>DOLU<span className="brand-light">BİLİŞİM</span></span>
         </a>
-        <a className="header-cta" href={`/?hizmet=${service.id}#iletisim`}>Destek talebi aç <span className="arrow" aria-hidden="true">↗</span></a>
+        <div className="header-contact-actions">
+          <PhoneLink placement="header" />
+          <a className="header-cta" href={`/?hizmet=${service.id}#iletisim`}>Destek talebi aç <span className="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
       <section className="service-detail-hero">

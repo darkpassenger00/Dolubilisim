@@ -1,3 +1,4 @@
+import { PhoneLink } from "./phone-contact";
 import type { Metadata } from "next";
 import { audienceMix, services, supportPromise } from "../lib/site-content.mjs";
 import { seoGuides } from "../lib/seo-guides.mjs";
@@ -65,7 +66,10 @@ export default function HomePage() {
           <a href="#yaklasim">Yaklaşımımız</a>
         </nav>
         <MobileNav />
-        <a className="header-cta" href="#iletisim">Hızlı destek al <Arrow diagonal /></a>
+        <div className="header-contact-actions">
+          <PhoneLink placement="header" />
+          <a className="header-cta" href="#iletisim">Hızlı destek al <Arrow diagonal /></a>
+        </div>
       </header>
 
       <section className="hero" id="top">

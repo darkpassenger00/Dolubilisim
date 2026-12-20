@@ -1,3 +1,4 @@
+import { PhoneLink } from "./phone-contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,7 +14,10 @@ export default function NotFound() {
           <span className="brand-mark" aria-hidden="true">✳</span>
           <span>DOLU<span className="brand-light">BİLİŞİM</span></span>
         </a>
-        <a className="header-cta" href="/#iletisim">Bize ulaşın <span className="arrow" aria-hidden="true">↗</span></a>
+        <div className="header-contact-actions">
+          <PhoneLink placement="header" />
+          <a className="header-cta" href="/#iletisim">Bize ulaşın <span className="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
       <section className="not-found-content" aria-labelledby="not-found-title">

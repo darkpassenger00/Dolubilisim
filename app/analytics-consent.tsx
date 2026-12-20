@@ -65,6 +65,12 @@ export default function AnalyticsConsent() {
       if (e.key === KEY || e.key === null) { win()[DISABLE] = true; if (choice() !== "accepted") clearCookies(); location.reload(); }
     };
     const onClick = (e: MouseEvent) => {
+      const phoneLink = e.target instanceof Element ? e.target.closest("a[data-phone-click]") : null;
+      const placement = phoneLink?.getAttribute("data-phone-click");
+      if (placement === "header" || placement === "mobile") {
+        track("phone_click", { placement });
+        return;
+      }
       const link = e.target instanceof Element ? e.target.closest("a.web-package-cta") : null;
       if (!link) return;
       const href = link.getAttribute("href"); if (!href) return;
@@ -101,7 +107,7 @@ export default function AnalyticsConsent() {
   return <aside className="dolu-cookie" aria-label="Çerez tercihleri">
     {open ? <section className="dolu-cookie-panel" aria-labelledby="dolu-cookie-title">
       <h2 id="dolu-cookie-title">Çerez tercihleri</h2>
-      <p>İzninizle Google Analytics kullanarak ziyaretleri, paket seçimlerini ve başarılı talep gönderimlerini ölçeriz. Analitik çerezleri isteğe bağlıdır. Tercihinizi bu panelden istediğiniz zaman değiştirebilirsiniz.</p>
+      <p>İzninizle Google Analytics kullanarak ziyaretleri, telefon bağlantısı tıklamalarını, paket seçimlerini ve başarılı talep gönderimlerini ölçeriz. Analitik çerezleri isteğe bağlıdır. Tercihinizi bu panelden istediğiniz zaman değiştirebilirsiniz.</p>
       <p>Reddetmeniz sitenin ve destek formunun çalışmasını etkilemez. Formda yazdığınız kişisel bilgiler analitik etkinliklerine eklenmez.</p>
       <p><a href="/cerez-politikasi/">Çerez Politikası</a> · <a href="/kvkk/">KVKK Aydınlatma Metni</a></p>
       <div className="dolu-cookie-actions"><button type="button" onClick={() => save("rejected")}>Reddet</button><button type="button" onClick={() => save("accepted")}>Kabul et</button></div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import AnalyticsConsent from "./analytics-consent";
 import LegalFooter from "./legal-footer";
+import MobileContactBar from "./phone-contact";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dolubilisim.com"),
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="neon-entry-glow" aria-hidden="true" />
         {children}
         <LegalFooter />
+        <MobileContactBar />
         <AnalyticsConsent />
       </body>
     </html>
